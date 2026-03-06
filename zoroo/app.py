@@ -17,7 +17,7 @@ REGION = os.environ.get("AWS_REGION", "ap-south-1")
 dynamodb = boto3.resource('dynamodb', region_name=REGION)
 sns = boto3.client('sns', region_name=REGION)
 
-users_table = dynamodb.Table('travel-users')
+users_table = dynamodb.Table('travel_users')
 bookings_table = dynamodb.Table('bookings')
 
 SNS_TOPIC_ARN = "arn:aws:sns:ap-south-1:581059492828:TravelGo_Notification"
@@ -196,4 +196,5 @@ def logout():
 if __name__ == '__main__':
     # Running on 0.0.0.0 for EC2 access, but debug is OFF for safety
     app.run(host='0.0.0.0', port=5000, debug=False)
+
 
